@@ -340,12 +340,12 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
 </section> -->
 <!-- End youtube video -->
 
+<!--
 <section class="hero is-small">
   <div class="hero-body">
     <div class="container">
       <h2 class="title is-3"> Generation Results</h2>
 
-      <!-- 列标题行（位于视频网格上方） -->
       <div class="columns" style="margin-bottom: 0.5rem;">
         <div class="column is-3 has-text-centered has-text-weight-bold">GT</div>
         <div class="column is-3 has-text-centered has-text-weight-bold">Ours</div>
@@ -353,9 +353,7 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
         <div class="column is-3 has-text-centered has-text-weight-bold">PianoMotion10M</div>
       </div>
 
-      <!-- 视频网格：is-multiline 允许换行，每个 column is-3 占据 25% 宽度 -->
       <div class="columns is-multiline">
-        <!-- 第一行视频 -->
         <div class="column is-3">
           <div class="item">
             <video poster="" controls muted loop preload="metadata" style="width:100%; height:auto; display:block;">
@@ -385,7 +383,6 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
           </div>
         </div>
 
-        <!-- 第二行视频 -->
         <div class="column is-3">
           <div class="item">
             <video poster="" controls muted loop preload="metadata" style="width:100%; height:auto; display:block;">
@@ -415,7 +412,6 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
           </div>
         </div>
 
-        <!-- 第三行视频 -->
         <div class="column is-3">
           <div class="item">
             <video poster="" controls muted loop preload="metadata" style="width:100%; height:auto; display:block;">
@@ -447,6 +443,48 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
     </div>
   </div>
 </section>
+-->
+
+<section class="hero is-small" id="overlaid-results" aria-labelledby="overlaid-title">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" id="overlaid-title">Overlaid Generation Result</h2>
+      <div id="overlay-pianomotion10m" class="overlay-group">
+        <h3 class="title is-4">PianoMotion10M</h3>
+        <h4 class="overlay-heading">Common Audio Generation Results</h4>
+        <p class="overlay-description">For typical piano passages, each video overlays the predicted hand motions and the ground truth so you can compare finger positions and timing.</p>
+        <div class="overlay-grid">
+          <video src="static/submission_video/PianoMotion10M/01.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 01"></video>
+          <video src="static/submission_video/PianoMotion10M/02.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 02"></video>
+          <video src="static/submission_video/PianoMotion10M/03.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 03"></video>
+          <video src="static/submission_video/PianoMotion10M/04.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 04"></video>
+          <video src="static/submission_video/PianoMotion10M/05.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 05"></video>
+          <video src="static/submission_video/PianoMotion10M/06.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 06"></video>
+          <video src="static/submission_video/PianoMotion10M/07.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 07"></video>
+          <video src="static/submission_video/PianoMotion10M/08.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 08"></video>
+          <video src="static/submission_video/PianoMotion10M/09.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M clip 09"></video>
+        </div>
+        <h4 class="overlay-heading">Uncommon Audio Generation Results</h4>
+        <p class="overlay-description">These PianoMotion10M clips show how closely each method follows the recorded hand movements for acoustically uncommon piano passages.</p>
+        <div class="overlay-grid">
+          <video src="static/submission_video/PianoMotion10M/uncommon/210.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M · Uncommon clip 210"></video>
+          <video src="static/submission_video/PianoMotion10M/uncommon/239.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M · Uncommon clip 239"></video>
+          <video src="static/submission_video/PianoMotion10M/uncommon/452.mp4" controls loop playsinline preload="metadata" aria-label="PianoMotion10M · Uncommon clip 452"></video>
+        </div>
+      </div>
+      <div id="overlay-furelise" class="overlay-group">
+        <h3 class="title is-4">FürElise</h3>
+        <h4 class="overlay-heading">Common Audio Generation Results</h4>
+        <p class="overlay-description">For typical piano passages, each video overlays the predicted hand motions and the ground truth so you can compare finger positions and timing.</p>
+        <div class="overlay-grid">
+          <video src="static/submission_video/Furelise/01.mp4" controls loop playsinline preload="metadata" aria-label="FürElise clip 01"></video>
+          <video src="static/submission_video/Furelise/02.mp4" controls loop playsinline preload="metadata" aria-label="FürElise clip 02"></video>
+          <video src="static/submission_video/Furelise/03.mp4" controls loop playsinline preload="metadata" aria-label="FürElise clip 03"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="hero is-small">
   <div class="hero-body">
@@ -454,7 +492,8 @@ Extensive experiments demonstrate that ReSpecMo consistently outperforms existin
       <!-- Spectrogram-to-Motion 区域 -->
       <h2 class="title is-3">Retrieval Results</h2>
       <h4 class="title is-6">
-        The proposed FSMR retrieves ground-truth motion sequences corresponding to the spectrogram prompt within the top-3 results. 
+        The retrieval results shown here are from the PianoMotion10M dataset.
+        The proposed FSMR retrieves ground-truth motion sequences corresponding to the spectrogram prompt within the top-3 results.
         The blue box indicates successful retrieval.
       </h4>
       <div class="container">
